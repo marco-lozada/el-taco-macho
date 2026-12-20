@@ -287,9 +287,11 @@ main:focus { outline: none; }
   .visit { margin-top: var(--space-5); padding: var(--space-1) 14px; box-shadow: 3px 4px var(--nopal); }
   .visit-row { padding-block: var(--space-3); }
   .day { min-height: 25px; }
-  .hero-award { left: -6px; top: -14px; font-size: var(--text-md); }
+  /* Lift the ribbon clear of the salsa while preserving the gap below the visit card. */
+  .hero-visual { --badge-lift: 60px; margin-top: var(--badge-lift); }
+  .hero-award { left: -6px; top: calc(-14px - var(--badge-lift)); font-size: var(--text-md); }
   .award-event { font-size: var(--text-xs); }
-  .hero-food, .carne-photo, .truck-frame, .events-photo { width: 100%; height: auto; aspect-ratio: 5 / 4; }
+  .hero-food, .carne-photo, .truck-frame, .events-photo { width: 100%; height: auto; aspect-ratio: 1; }
   .hero-food { border-width: 5px; border-radius: 64px var(--radius) var(--radius) var(--radius); box-shadow: 6px 6px var(--nopal); }
   .carne-grid, .events-grid, .find-grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .carne-grid { grid-template-rows: none; grid-template-areas: "title" "intro" "photo" "list"; gap: 0; }
