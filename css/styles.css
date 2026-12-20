@@ -13,7 +13,7 @@
   --jitomate: #CC3418;    /* tomato red: catering surface and Find Us heading (buttons stay chile) */
   --on-jitomate: #FFF3EA; /* body text on jitomate */
   --day-off: #f1e7d4;
-  --day-off-text: #8f8474; /* closed-day names: deliberately faint, still 3:1 on the chip */
+  --day-off-text: var(--muted);
   --on-sun: #4a3714;
   --sun-rule: #b38a2c;      /* decorative dividers on the sun background */
   --sun-outline: #4a3714b3; /* control outlines on sun: --on-sun at 70%, clears 3:1 */
@@ -98,7 +98,7 @@ main:focus { outline: none; }
 .section-intro { max-width: 52ch; margin-top: var(--space-4); font-size: var(--text-lg); font-weight: 600; line-height: 1.4; }
 
 /* Buttons. Three heights: red primary 56px, outlined pills 48px, plain nav links 44px. */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 56px; padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius); background: var(--chile); color: var(--crema); text-decoration: none; font-weight: 600; font-size: var(--text-base); line-height: 1.2; transition: background-color .18s, transform .18s cubic-bezier(.2, .8, .2, 1); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 56px; padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-sm); box-shadow: 0 4px #850b1d; background: var(--chile); color: var(--crema); text-decoration: none; font-weight: 700; font-size: var(--text-base); line-height: 1.2; transition: background-color .18s, transform .18s cubic-bezier(.2, .8, .2, 1); }
 .btn:hover { background: var(--chile-dark); transform: translateY(-1px); }
 .btn:active { transform: none; }
 
@@ -139,7 +139,7 @@ main:focus { outline: none; }
 .visit-hours { font-size: var(--text-title); line-height: 1.1; letter-spacing: -.02em; }
 .visit-label { font-size: var(--text-lg); font-weight: 600; line-height: 1.25; }
 .visit-note { color: var(--muted); font-size: var(--text-base); line-height: 1.4; margin-top: calc(-1 * var(--space-1)); }
-.visit-row .btn { margin-block: var(--space-1); border-radius: var(--radius-sm); box-shadow: 0 4px #850b1d; font-weight: 700; }
+.visit-row .btn { margin-block: var(--space-1); }
 /* Payment row: label, then the Cash App pill beside it where there is room, below it where not. */
 .visit-pay { padding-block: var(--space-2); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .cashapp-link { margin-inline-start: auto; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4) 0 var(--space-3); border: 1.5px solid var(--rule); border-radius: var(--radius-pill); color: var(--carbon); font-size: var(--text-md); font-weight: 600; text-decoration: none; transition: border-color .18s, background-color .18s; }
@@ -158,7 +158,7 @@ main:focus { outline: none; }
 .day.is-open { background: var(--nopal); color: var(--crema); font-weight: 600; }
 .day.is-today { box-shadow: 0 0 0 2px var(--crema), 0 0 0 4px var(--chile); }
 .day-tag { position: absolute; padding: 0 var(--space-1); border-radius: var(--radius-xs); background: var(--crema); top: calc(100% + 6px); left: 50%; transform: translateX(-50%); color: var(--chile); font-size: var(--text-xs); font-weight: 700; line-height: 1.2; letter-spacing: .02em; white-space: nowrap; }
-.ig-link { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4) 0 var(--space-3); border: 1.5px solid var(--rule); border-radius: var(--radius-pill); color: var(--carbon); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: border-color .18s, background-color .18s; }
+.ig-link { justify-self: start; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-4) 0 var(--space-3); border: 1.5px solid var(--rule); border-radius: var(--radius-pill); color: var(--carbon); font-size: var(--text-md); font-weight: 600; text-decoration: none; transition: border-color .18s, background-color .18s; }
 .ig-link:hover { border-color: var(--carbon); background: var(--day-off); }
 
 .hero-visual { position: relative; min-width: 0; }
@@ -166,21 +166,35 @@ main:focus { outline: none; }
   position: absolute;
   left: -24px;
   top: -20px;
-  width: 8em;
+  width: 8.5em;
   aspect-ratio: 1;
   display: grid;
-  place-content: center;
+  grid-template-columns: 100%;
+  align-content: center;
+  gap: .2em;
   transform: rotate(-6deg);
   text-align: center;
   font: 400 clamp(16px, 1.45vw, 18px)/1 var(--accent-font);
   color: var(--nopal);
   background: var(--crema);
-  border: 2px solid var(--nopal);
+  border: 3px solid var(--nopal);
   border-radius: 50%;
-  box-shadow: inset 0 0 0 4px var(--crema), inset 0 0 0 5px var(--nopal);
+  box-shadow: 2px 3px var(--nopal);
 }
-.award-title { font-size: 1.45em; letter-spacing: .03em; }
-.award-event { margin-top: var(--space-1); font: 700 .72em/1.05 var(--font); }
+.award-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  margin-inline: -.65em;
+  padding-block: .22em;
+  background: var(--nopal);
+  color: var(--sun);
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+}
+.award-ribbon [aria-hidden] { font: .9em/1 system-ui, sans-serif; }
+.award-title { color: var(--crema); font-size: 1.45em; letter-spacing: .03em; }
+.award-event { font: 700 .75em/1.1 var(--font); }
 .hero-food { width: 100%; height: var(--feature-photo); object-fit: cover; object-position: center 56%; border: 6px solid var(--crema); border-radius: 120px var(--radius) var(--radius) var(--radius); box-shadow: 7px 8px var(--nopal); }
 
 /* La Carne */
@@ -234,7 +248,7 @@ main:focus { outline: none; }
 .call:active { transform: none; }
 .call .icon { width: 24px; height: 24px; color: var(--chile); }
 .call-text { display: grid; gap: 0; }
-.call-label { font-size: var(--text-sm); font-weight: 600; color: var(--chile-dark); }
+.call-label { font-size: var(--text-md); font-weight: 600; color: var(--chile-dark); }
 .call-number { font-size: var(--text-lg); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Footer */
@@ -245,7 +259,7 @@ main:focus { outline: none; }
 .footer-tagline { margin-top: var(--space-2); color: var(--on-carbon-muted); font-size: var(--text-sm); }
 .footer-address { margin-top: var(--space-5); display: grid; align-items: center; min-height: 44px; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
-.social a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5) 0 var(--space-4); border: 1px solid var(--carbon-outline); border-radius: var(--radius-pill); color: var(--crema); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
+.social a { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 var(--space-5) 0 var(--space-4); border: 1px solid var(--carbon-outline); border-radius: var(--radius-pill); color: var(--crema); font-size: var(--text-md); font-weight: 600; text-decoration: none; transition: background-color .18s, border-color .18s, color .18s; }
 .social a svg { flex: none; width: 22px; height: 22px; }
 .social a:hover { background: var(--sun); border-color: var(--sun); color: var(--carbon); }
 .copyright { width: 100%; margin-top: var(--space-10); padding-top: var(--space-5); border-top: 1px solid var(--carbon-rule); color: var(--on-carbon-faint); font-size: var(--text-xs); }
@@ -273,45 +287,51 @@ main:focus { outline: none; }
   .visit { margin-top: var(--space-5); padding: var(--space-1) 14px; box-shadow: 3px 4px var(--nopal); }
   .visit-row { padding-block: var(--space-3); }
   .day { min-height: 25px; }
-  .hero-award { left: -12px; top: -14px; font-size: 15px; }
-  .hero-food { height: auto; aspect-ratio: 1; border-width: 3px; border-radius: 64px var(--radius) var(--radius) var(--radius); box-shadow: 3px 4px var(--nopal); }
+  .hero-award { left: -6px; top: -14px; font-size: var(--text-md); }
+  .award-event { font-size: var(--text-xs); }
+  .hero-food, .carne-photo, .truck-frame, .events-photo { width: 100%; height: auto; aspect-ratio: 5 / 4; }
+  .hero-food { border-width: 5px; border-radius: 64px var(--radius) var(--radius) var(--radius); box-shadow: 6px 6px var(--nopal); }
   .carne-grid, .events-grid, .find-grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .carne-grid { grid-template-rows: none; grid-template-areas: "title" "intro" "photo" "list"; gap: 0; }
   .carne-intro { max-width: 34ch; }
-  .carne-photo { height: auto; aspect-ratio: 2.3; margin-top: var(--head-gap); }
-  .meats { grid-auto-rows: auto; column-gap: 14px; }
-  .meat { display: block; }
+  .carne-photo { margin-top: var(--head-gap); }
+  .meats { grid-auto-rows: auto; column-gap: var(--space-6); margin-top: var(--space-4); }
+  .meat { display: block; padding-block: var(--space-4); overflow-wrap: anywhere; }
   .meat::before { display: none; }
-  .meat-name { display: block; font-size: clamp(16px, 4.4vw, 22px); color: var(--sun); }
-  .meat-desc { display: block; font-size: var(--text-md); }
+  .meat-name { display: block; font-size: 1.375rem; line-height: 1.2; color: var(--sun); }
+  .meat-desc { display: block; font-size: 1.125rem; line-height: 1.45; }
   .find-grid { grid-template-rows: none; grid-template-areas: "head" "card" "photo"; }
-  .truck-frame { height: auto; aspect-ratio: 5 / 4; }
   .map { min-height: 0; height: 400px; }
-  .events-photo { aspect-ratio: 4 / 3; max-height: 480px; object-position: 50% 75%; }
+  .events-photo { object-position: 50% 75%; }
   .events-body { order: -1; } /* heading first, like every other section */
+}
+/* Give long names and translated descriptions a full row on phones. */
+@media (max-width: 32rem) {
+  .meats { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
   .btn { width: 100%; }
   /* Compact pay row so label + Cash App pill share one line on phones (EN from 375px, ES from 390px).
      The out-arrow goes; the Cash App logo already says the link leaves the site. */
-  .visit-pay { column-gap: var(--space-3); }
+  .visit-pay { column-gap: var(--space-2); }
   .visit-pay .visit-label { font-size: var(--text-base); }
-  .cashapp-link { gap: 6px; padding: 0 14px 0 10px; font-size: var(--text-sm); }
+  .cashapp-link { gap: 6px; padding-inline: 8px 12px; }
   .cashapp-logo { width: 24px; height: 24px; }
   .cashapp-out { display: none; }
 }
 @media (max-width: 480px) {
   .calls { grid-template-columns: 1fr; }
-  .day { font-size: var(--text-xs); }
+  .day { font-size: 14px; }
   .week { gap: var(--space-1); }
 }
 @media (max-width: 400px) {
-  .hero-tagline { font-size: var(--text-sm); white-space: nowrap; }
-  /* One step down so the English label stays on one line on small phones. */
-  .ig-link { gap: var(--space-1); padding: 0 var(--space-3) 0 var(--space-2); font-size: var(--text-xs); }
+  .hero-tagline { font-size: var(--text-sm); }
+  .ig-glyph { flex: none; }
+  .ig-link > span { line-height: 1.2; text-wrap: balance; }
+  .ig-link { gap: var(--space-1); padding: 0 var(--space-3) 0 var(--space-2); }
 }
 @media (max-width: 370px) {
-  .carne, .footer { --gutter: var(--space-3); }
+  .social a { padding-inline: var(--space-3); }
   .hero-nav { margin-left: -5px; font-size: 14px; }
   .hero-nav a { padding: 0 5px; }
 }

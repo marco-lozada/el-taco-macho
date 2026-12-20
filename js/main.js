@@ -36,6 +36,8 @@ const STRINGS = {
 
     "hero.logoAlt": "El Taco Macho mascot logo",
     "hero.photoAlt": "A plate of tacos topped with cabbage, cilantro, radish, a grilled chile and lime, with a cup of salsa",
+    "hero.awardLead": "Judges’ Choice",
+    "hero.awardTitle": "Award",
     "hero.payment": "Cash or Cash App",
     "pay.cashapp": "Pay with Cash App: $eltacomacho",
     "hero.directions": "Get Directions",
@@ -45,7 +47,7 @@ const STRINGS = {
     "visit.todayTag": "Today",
     "visit.dayOpen": "{day}: open {hours}",
     "visit.dayClosed": "{day}: closed",
-    "visit.igCta": "Check Instagram for schedule updates",
+    "visit.igCta": "Schedule updates on Instagram",
     "visit.cross": "Corner of Ashlan & Marks",
 
     "meat.asada": "Grilled beef steak",
@@ -94,6 +96,8 @@ const STRINGS = {
 
     "hero.logoAlt": "Logo de la mascota de El Taco Macho",
     "hero.photoAlt": "Un plato de tacos con repollo, cilantro, rábano, chile asado y limón, con un vasito de salsa",
+    "hero.awardLead": "Premio del",
+    "hero.awardTitle": "Jurado",
     "hero.payment": "Efectivo o Cash App",
     "pay.cashapp": "Paga con Cash App: $eltacomacho",
     "hero.directions": "Cómo llegar",
@@ -289,7 +293,10 @@ function applyLanguage(next) {
   lang = STRINGS[next] ? next : "en";
   document.documentElement.lang = lang;
 
-  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const label = t(el.dataset.i18n);
+    if (label) el.textContent = label;
+  });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
   document.querySelectorAll("[data-i18n-alt]").forEach(el => { el.alt = t(el.dataset.i18nAlt); });

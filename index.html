@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=League+Spartan:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=award-2">
 
   <!-- Remember to update openingHoursSpecification when hours change (see SITE in js/main.js). -->
   <script type="application/ld+json">
@@ -80,7 +80,7 @@
       document.head.appendChild(ga);
     }
   </script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=award-2" defer></script>
 </head>
 <body>
 
@@ -136,7 +136,7 @@
                 <circle cx="12" cy="12" r="4" fill="none" stroke="url(#ig-grad)" stroke-width="2"/>
                 <circle cx="17.3" cy="6.7" r="1.3" fill="url(#ig-grad)"/>
               </svg>
-              <span data-i18n="visit.igCta">Check Instagram for schedule updates</span>
+              <span data-i18n="visit.igCta">Schedule updates on Instagram</span>
             </a>
           </section>
 
@@ -168,10 +168,14 @@
              srcset="images/taco-plate-480.webp 480w, images/taco-plate-960.webp 960w, images/taco-plate-1280.webp 1280w"
              sizes="(min-width: 900px) min(45vw, 520px), calc(100vw - 40px)" width="960" height="1280" fetchpriority="high"
              alt="A plate of tacos topped with cabbage, cilantro, radish, a grilled chile and lime, with a cup of salsa" data-i18n-alt="hero.photoAlt">
-        <div class="hero-award" lang="en">
-          <span>Judges’ Choice</span>
-          <span class="award-title">Award</span>
-          <span class="award-event">Taco Truck<br>Throwdown 2026</span>
+        <div class="hero-award">
+          <span data-i18n="hero.awardLead">Judges’ Choice</span>
+          <span class="award-ribbon">
+            <span aria-hidden="true">★</span>
+            <span class="award-title" data-i18n="hero.awardTitle">Award</span>
+            <span aria-hidden="true">★</span>
+          </span>
+          <span class="award-event" lang="en">Taco Truck<br>Throwdown 2026</span>
         </div>
       </div>
     </div>
