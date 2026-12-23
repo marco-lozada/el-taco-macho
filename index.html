@@ -81,6 +81,39 @@
     }
   </script>
   <script src="js/main.js?v=award-2" defer></script>
+<!-- PostHog analytics (shared "Client sites" project; filter by Host to see this site).
+     Runs only on the live domain, so local previews and test deploys aren't counted. -->
+<script>
+(function () {
+  if (!/^(www\.)?eltacomachofresno\.com$/.test(location.hostname)) return;
+  var s = document.createElement("script");
+  s.async = true;
+  s.crossOrigin = "anonymous";
+  s.src = "https://us-assets.i.posthog.com/static/array.js";
+  s.onload = function () {
+    posthog.init("phc_xBQPPLfQPxyrW2ubHLLK9RvivMSNCgVpPPeFjcLU76bD", {
+      api_host: "https://us.i.posthog.com",
+      defaults: "2025-11-30",
+      person_profiles: "identified_only",
+      enable_heatmaps: true,
+      session_recording: { maskAllInputs: true }
+    });
+  };
+  document.head.appendChild(s);
+
+  // Name the clicks that matter; everything else is captured automatically.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.posthog || !posthog.capture) return;
+    var h = a.href, name =
+      /^tel:/i.test(h) ? "call_clicked" :
+      /^mailto:/i.test(h) ? "email_clicked" :
+      /maps\.app\.goo\.gl|google\.[a-z.]+\/maps/i.test(h) ? "directions_clicked" :
+      null;
+    if (name) posthog.capture(name, { link_url: h, link_text: (a.textContent || "").trim().slice(0, 80) });
+  }, true);
+})();
+</script>
 </head>
 <body>
 
